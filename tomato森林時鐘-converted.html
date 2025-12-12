@@ -1,6 +1,252 @@
-<!DOCTYPE  html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>tomato森林時鐘.html</title><style type="text/css"> * {margin:0; padding:0; text-indent:0; }
- .p, p { color: black; font-family:Arial, sans-serif; font-style: normal; font-weight: normal; text-decoration: none; font-size: 12.5pt; margin:0pt; }
- .s1 { color: black; font-family:"Microsoft JhengHei UI", sans-serif; font-style: normal; font-weight: normal; text-decoration: none; font-size: 12.5pt; }
- .a, a { color: black; font-family:Arial, sans-serif; font-style: normal; font-weight: normal; text-decoration: none; font-size: 12.5pt; }
-</style></head><body><p style="padding-top: 4pt;padding-left: 5pt;text-indent: 0pt;text-align: left;">&lt;!DOCTYPE html&gt;</p><p style="padding-top: 1pt;padding-left: 5pt;text-indent: 0pt;text-align: left;">&lt;html lang=&quot;zh-TW&quot;&gt;</p><p style="padding-top: 1pt;padding-left: 5pt;text-indent: 0pt;text-align: left;">&lt;head&gt;</p><p style="padding-top: 1pt;padding-left: 20pt;text-indent: 0pt;text-align: left;">&lt;meta charset=&quot;UTF-8&quot;&gt;</p><p style="padding-top: 1pt;padding-left: 20pt;text-indent: 0pt;line-height: 14pt;text-align: left;">&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;</p><p style="padding-left: 20pt;text-indent: 0pt;line-height: 21pt;text-align: left;">&lt;title&gt;<span class="s1">⾃然番茄鐘</span>&lt;/title&gt;</p><p style="padding-left: 5pt;text-indent: 14pt;line-height: 109%;text-align: left;">&lt;link href=&quot;<a href="https://fonts.googleapis.com/css2?family=Montserrat%3Awght%40300%3B500&amp;display=swap" class="a" target="_blank">https://fonts.googleapis.com/css2? family=Montserrat:wght@300;500&amp;display=swap</a>&quot; rel=&quot;stylesheet&quot;&gt;</p><p style="padding-left: 20pt;text-indent: 0pt;line-height: 14pt;text-align: left;">&lt;style&gt;</p><p style="padding-left: 34pt;text-indent: 0pt;line-height: 21pt;text-align: left;">/* CSS <span class="s1">樣式設定 </span>*/</p><p style="padding-left: 34pt;text-indent: 0pt;line-height: 13pt;text-align: left;">:root {</p><p style="padding-left: 48pt;text-indent: 0pt;line-height: 20pt;text-align: left;">--text-color: #f4f4f9; /* <span class="s1">柔和的米⽩⾊ </span>*/</p><p style="padding-left: 48pt;text-indent: 0pt;line-height: 20pt;text-align: left;">--overlay-color: rgba(0, 0, 0, 0.4); /* <span class="s1">背景變暗，讓⽂字更清晰 </span>*/</p><p style="padding-left: 48pt;text-indent: 0pt;line-height: 14pt;text-align: left;">--transition-speed: 0.5s;</p><p style="padding-left: 34pt;text-indent: 0pt;text-align: left;">}</p><p style="padding-top: 2pt;text-indent: 0pt;text-align: left;"><br/></p><p style="padding-left: 34pt;text-indent: 0pt;text-align: left;">* {</p><p style="padding-top: 1pt;padding-left: 48pt;text-indent: 0pt;text-align: left;">margin: 0;</p><p style="padding-top: 1pt;padding-left: 48pt;text-indent: 0pt;text-align: left;">padding: 0;</p><p style="padding-top: 1pt;padding-left: 48pt;text-indent: 0pt;text-align: left;">box-sizing: border-box;</p><p style="padding-top: 1pt;padding-left: 34pt;text-indent: 0pt;text-align: left;">}</p><p style="padding-top: 2pt;text-indent: 0pt;text-align: left;"><br/></p><p style="padding-left: 48pt;text-indent: -14pt;line-height: 109%;text-align: left;">body, html { height: 100%;</p><p style="padding-left: 48pt;text-indent: 0pt;line-height: 109%;text-align: left;">font-family: &#39;Montserrat&#39;, sans-serif; color: var(--text-color);</p><p style="padding-left: 48pt;text-indent: 0pt;line-height: 18pt;text-align: left;">overflow: hidden; /* <span class="s1">防⽌捲動 </span>*/</p><p style="padding-left: 34pt;text-indent: 0pt;text-align: left;">}</p><p style="text-indent: 0pt;text-align: left;"><br/></p><p style="padding-left: 34pt;text-indent: 0pt;line-height: 22pt;text-align: left;">/* <span class="s1">背景圖片容器 </span>*/</p><p style="padding-left: 48pt;text-indent: -14pt;line-height: 109%;text-align: left;">.background-container { position: fixed;</p><p style="padding-left: 48pt;text-indent: 0pt;line-height: 14pt;text-align: left;">top: 0;</p><p style="padding-left: 48pt;text-indent: 0pt;text-align: left;">left: 0;</p><p style="padding-top: 1pt;padding-left: 48pt;text-indent: 0pt;text-align: left;">width: 100%;</p><p style="padding-top: 1pt;padding-left: 48pt;text-indent: 0pt;text-align: left;">height: 100%;</p><p style="padding-top: 1pt;padding-left: 48pt;text-indent: 0pt;line-height: 14pt;text-align: left;">z-index: -1;</p><p style="padding-left: 48pt;text-indent: 0pt;line-height: 20pt;text-align: left;">/* <span class="s1">這裡使⽤ </span>Unsplash <span class="s1">的⾼品質⾃然圖片作為背景 </span>*/</p><p style="padding-left: 48pt;text-indent: 0pt;line-height: 20pt;text-align: left;">/* <span class="s1">專注模式背景：森林 </span>*/</p><p style="padding-left: 5pt;text-indent: 42pt;line-height: 109%;text-align: left;">background-image: url(&#39;<a href="https://images.unsplash.com/photo-1441974231531-c6227db76b6e">https://images.unsplash.com/ photo-1441974231531-c6227db76b6e?</a></p><p style="padding-left: 5pt;text-indent: 0pt;line-height: 109%;text-align: left;">ixlib=rb-4.0.3&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8 fA%3D%3D&amp;auto=format&amp;fit=crop&amp;w=2560&amp;q=80&#39;);</p><p style="padding-top: 4pt;padding-left: 48pt;text-indent: 0pt;line-height: 109%;text-align: left;">background-size: cover; background-position: center;</p><p style="padding-left: 48pt;text-indent: 0pt;line-height: 14pt;text-align: left;">transition: background-image 1s ease-in-out;</p><p style="padding-top: 1pt;padding-left: 34pt;text-indent: 0pt;text-align: left;">}</p><p style="text-indent: 0pt;text-align: left;"><br/></p><p style="padding-left: 34pt;text-indent: 0pt;line-height: 22pt;text-align: left;">/* <span class="s1">休息模式背景：海灘 </span>(<span class="s1">透過 </span>JS <span class="s1">切換 </span>class) */</p><p style="padding-left: 34pt;text-indent: 0pt;line-height: 14pt;text-align: left;">.background-container.break-mode {</p><p style="padding-top: 1pt;padding-left: 5pt;text-indent: 45pt;line-height: 109%;text-align: left;">background-image: url(&#39;<a href="https://images.unsplash.com/photo-1507525428034-b723cf961d3e">https://images.unsplash.com/ photo-1507525428034-b723cf961d3e?</a></p><p style="padding-left: 5pt;text-indent: 0pt;line-height: 109%;text-align: left;">ixlib=rb-4.0.3&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8 fA%3D%3D&amp;auto=format&amp;fit=crop&amp;w=2560&amp;q=80&#39;);</p><p style="padding-left: 34pt;text-indent: 0pt;line-height: 14pt;text-align: left;">}</p><p style="text-indent: 0pt;text-align: left;"><br/></p><p style="padding-left: 34pt;text-indent: 0pt;line-height: 22pt;text-align: left;">/* <span class="s1">覆蓋層，確保⽂字在任何背景上都清晰可⾒ </span>*/</p><p style="padding-left: 48pt;text-indent: -14pt;line-height: 109%;text-align: left;">.overlay { position: fixed; top: 0;</p><p style="padding-left: 48pt;text-indent: 0pt;line-height: 14pt;text-align: left;">left: 0;</p><p style="padding-left: 48pt;text-indent: 0pt;text-align: left;">width: 100%;</p><p style="padding-top: 1pt;padding-left: 48pt;text-indent: 0pt;text-align: left;">height: 100%;</p><p style="padding-top: 1pt;padding-left: 48pt;text-indent: 0pt;line-height: 109%;text-align: left;">background-color: var(--overlay-color); z-index: -1;</p><p style="padding-left: 48pt;text-indent: 0pt;line-height: 14pt;text-align: left;">transition: background-color var(--transition-speed);</p><p style="padding-top: 1pt;padding-left: 34pt;text-indent: 0pt;text-align: left;">}</p><p style="text-indent: 0pt;text-align: left;"><br/></p><p style="padding-left: 34pt;text-indent: 0pt;line-height: 22pt;text-align: left;">/* <span class="s1">主要內容容器，垂直⽔平置中 </span>*/</p><p style="padding-left: 48pt;text-indent: -14pt;line-height: 109%;text-align: left;">.container { display: flex;</p><p style="padding-left: 48pt;text-indent: 0pt;line-height: 109%;text-align: left;">flex-direction: column; justify-content: center; align-items: center; height: 100vh;</p><p style="padding-left: 48pt;text-indent: 0pt;line-height: 14pt;text-align: left;">text-align: center;</p><p style="padding-left: 34pt;text-indent: 0pt;text-align: left;">}</p><p style="text-indent: 0pt;text-align: left;"><br/></p><p style="padding-left: 34pt;text-indent: 0pt;line-height: 22pt;text-align: left;">/* <span class="s1">⽬前狀態 </span>(<span class="s1">專注</span>/<span class="s1">休息</span>) */</p><p style="padding-left: 48pt;text-indent: -14pt;line-height: 109%;text-align: left;">.mode-display { font-size: 1.5rem; font-weight: 300;</p><p style="padding-left: 48pt;text-indent: 0pt;line-height: 109%;text-align: left;">letter-spacing: 2px; margin-bottom: 1rem;</p><p style="padding-left: 48pt;text-indent: 0pt;line-height: 109%;text-align: left;">text-transform: uppercase; opacity: 0.9;</p><p style="text-indent: 0pt;text-align: left;"><br/></p><p style="padding-left: 34pt;text-indent: 0pt;line-height: 22pt;text-align: left;">/* <span class="s1">計時器數字 </span>*/</p><p style="padding-left: 48pt;text-indent: -14pt;line-height: 109%;text-align: left;">.timer-display { font-size: 8rem;</p><p style="padding-left: 48pt;text-indent: 0pt;line-height: 109%;text-align: left;">font-weight: 500; margin-bottom: 2rem;</p><p style="padding-left: 48pt;text-indent: 0pt;line-height: 14pt;text-align: left;">text-shadow: 2px 2px 8px rgba(0,0,0,0.3);</p><p style="padding-left: 34pt;text-indent: 0pt;text-align: left;">}</p><p style="text-indent: 0pt;text-align: left;"><br/></p><p style="padding-left: 34pt;text-indent: 0pt;line-height: 22pt;text-align: left;">/* <span class="s1">按鈕容器 </span>*/</p><p style="padding-left: 48pt;text-indent: -14pt;line-height: 109%;text-align: left;">.controls { display: flex; gap: 20px;</p><p style="padding-left: 34pt;text-indent: 0pt;line-height: 14pt;text-align: left;">}</p><p style="text-indent: 0pt;text-align: left;"><br/></p><p style="padding-left: 34pt;text-indent: 0pt;line-height: 22pt;text-align: left;">/* <span class="s1">極簡按鈕樣式 </span>*/</p><p style="padding-left: 34pt;text-indent: 0pt;line-height: 14pt;text-align: left;">.btn {</p><p style="padding-top: 1pt;padding-left: 48pt;text-indent: 0pt;text-align: left;">background: transparent;</p><p style="padding-top: 1pt;padding-left: 48pt;text-indent: 0pt;line-height: 109%;text-align: left;">border: 1px solid rgba(255, 255, 255, 0.5); color: var(--text-color);</p><p style="padding-left: 48pt;text-indent: 0pt;line-height: 14pt;text-align: left;">padding: 12px 30px;</p><p style="padding-top: 1pt;padding-left: 48pt;text-indent: 0pt;line-height: 109%;text-align: left;">font-family: &#39;Montserrat&#39;, sans-serif; font-size: 1rem;</p><p style="padding-left: 48pt;text-indent: 0pt;line-height: 14pt;text-align: left;">cursor: pointer;</p><p style="padding-left: 48pt;text-indent: 0pt;line-height: 92%;text-align: left;">border-radius: 30px; /* <span class="s1">圓潤的邊⾓更⾃然 </span>*/ transition: all 0.3s ease;</p><p style="padding-top: 1pt;padding-left: 48pt;text-indent: 0pt;text-align: left;">outline: none;</p><p style="padding-top: 1pt;padding-left: 34pt;text-indent: 0pt;text-align: left;">}</p><p style="padding-top: 2pt;text-indent: 0pt;text-align: left;"><br/></p><p style="padding-left: 34pt;text-indent: 0pt;text-align: left;">.btn:hover {</p><p style="padding-top: 1pt;padding-left: 48pt;text-indent: 0pt;text-align: left;">background-color: rgba(255, 255, 255, 0.1);</p><p style="padding-top: 1pt;padding-left: 48pt;text-indent: 0pt;text-align: left;">border-color: rgba(255, 255, 255, 0.9);</p><p style="padding-top: 1pt;padding-left: 34pt;text-indent: 0pt;text-align: left;">}</p><p style="padding-top: 1pt;text-indent: 0pt;text-align: left;"><br/></p><p style="padding-left: 34pt;text-indent: 0pt;line-height: 92%;text-align: left;">/* <span class="s1">響應式設計：⼿機版字體縮⼩ </span>*/ @media (max-width: 768px) {</p><p style="padding-top: 1pt;padding-left: 62pt;text-indent: -14pt;line-height: 109%;text-align: left;">.timer-display { font-size: 5rem;</p><p style="padding-left: 48pt;text-indent: 0pt;text-align: left;">}</p><p style="padding-left: 62pt;text-indent: -14pt;line-height: 109%;text-align: left;">.mode-display { font-size: 1.2rem;</p><p style="padding-left: 48pt;text-indent: 0pt;text-align: left;">}</p><p style="padding-top: 1pt;padding-left: 20pt;text-indent: 0pt;text-align: left;">&lt;/style&gt;</p><p style="padding-top: 1pt;padding-left: 5pt;text-indent: 0pt;text-align: left;">&lt;/head&gt;</p><p style="padding-top: 1pt;padding-left: 5pt;text-indent: 0pt;text-align: left;">&lt;body&gt;</p><p style="padding-top: 2pt;text-indent: 0pt;text-align: left;"><br/></p><p style="padding-left: 20pt;text-indent: 0pt;text-align: left;">&lt;div class=&quot;background-container&quot; id=&quot;bgContainer&quot;&gt;&lt;/div&gt;</p><p style="padding-top: 1pt;padding-left: 20pt;text-indent: 0pt;text-align: left;">&lt;div class=&quot;overlay&quot;&gt;&lt;/div&gt;</p><p style="padding-top: 2pt;text-indent: 0pt;text-align: left;"><br/></p><p style="padding-left: 20pt;text-indent: 0pt;text-align: left;">&lt;div class=&quot;container&quot;&gt;</p><p style="padding-top: 1pt;padding-left: 34pt;text-indent: 0pt;text-align: left;">&lt;div class=&quot;mode-display&quot; id=&quot;modeDisplay&quot;&gt;Focus on Nature&lt;/div&gt;</p><p style="padding-top: 1pt;padding-left: 34pt;text-indent: 0pt;text-align: left;">&lt;div class=&quot;timer-display&quot; id=&quot;timerDisplay&quot;&gt;25:00&lt;/div&gt;</p><p style="padding-top: 2pt;text-indent: 0pt;text-align: left;"><br/></p><p style="padding-left: 34pt;text-indent: 0pt;text-align: left;">&lt;div class=&quot;controls&quot;&gt;</p><p style="padding-top: 1pt;padding-left: 48pt;text-indent: 0pt;text-align: left;">&lt;button class=&quot;btn&quot; id=&quot;startPauseBtn&quot;&gt;Start&lt;/button&gt;</p><p style="padding-top: 1pt;padding-left: 48pt;text-indent: 0pt;text-align: left;">&lt;button class=&quot;btn&quot; id=&quot;resetBtn&quot;&gt;Reset&lt;/button&gt;</p><p style="padding-top: 1pt;padding-left: 34pt;text-indent: 0pt;text-align: left;">&lt;/div&gt;</p><p style="padding-top: 1pt;padding-left: 20pt;text-indent: 0pt;text-align: left;">&lt;/div&gt;</p><p style="padding-top: 2pt;text-indent: 0pt;text-align: left;"><br/></p><p style="padding-left: 5pt;text-indent: 14pt;line-height: 109%;text-align: left;">&lt;audio id=&quot;alarmSound&quot; src=&quot;<a href="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3" class="a" target="_blank">https://assets.mixkit.co/active_storage/sfx/ 2869/2869-preview.mp3</a>&quot; preload=&quot;auto&quot;&gt;&lt;/audio&gt;</p><p style="text-indent: 0pt;text-align: left;"><br/></p><p style="padding-left: 20pt;text-indent: 0pt;line-height: 14pt;text-align: left;">&lt;script&gt;</p><p style="padding-left: 34pt;text-indent: 0pt;line-height: 22pt;text-align: left;">// JavaScript <span class="s1">功能邏輯</span></p><p style="padding-top: 12pt;padding-left: 34pt;text-indent: 0pt;text-align: left;">// <span class="s1">設定時間 </span>(<span class="s1">單位</span>: <span class="s1">分鐘</span>) const FOCUS_TIME = 25; const BREAK_TIME = 5;</p><p style="text-indent: 0pt;text-align: left;"><br/></p><p style="padding-left: 34pt;text-indent: 0pt;line-height: 22pt;text-align: left;">let timeLeft = FOCUS_TIME * 60; // <span class="s1">剩餘秒數</span></p><p style="padding-left: 34pt;text-indent: 0pt;line-height: 14pt;text-align: left;">let timerId = null;</p><p style="padding-top: 1pt;padding-left: 34pt;text-indent: 0pt;line-height: 109%;text-align: left;">let isFocusMode = true; let isRunning = false;</p><p style="padding-top: 13pt;padding-left: 34pt;text-indent: 0pt;line-height: 22pt;text-align: left;">// DOM <span class="s1">元素</span></p><p style="padding-left: 34pt;text-indent: 0pt;line-height: 109%;text-align: left;">const timerDisplay = document.getElementById(&#39;timerDisplay&#39;); const modeDisplay = document.getElementById(&#39;modeDisplay&#39;); const startPauseBtn = document.getElementById(&#39;startPauseBtn&#39;); const resetBtn = document.getElementById(&#39;resetBtn&#39;);</p><p style="padding-left: 34pt;text-indent: 0pt;line-height: 109%;text-align: left;">const alarmSound = document.getElementById(&#39;alarmSound&#39;); const bgContainer = document.getElementById(&#39;bgContainer&#39;);</p><p style="padding-top: 12pt;padding-left: 34pt;text-indent: 0pt;text-align: left;">// <span class="s1">初始化顯⽰</span></p><p style="padding-top: 14pt;padding-left: 34pt;text-indent: 0pt;line-height: 22pt;text-align: left;">// <span class="s1">開始</span>/<span class="s1">暫停按鈕點擊事件</span></p><p style="padding-left: 48pt;text-indent: -14pt;line-height: 109%;text-align: left;">startPauseBtn.addEventListener(&#39;click&#39;, () =&gt; { if (isRunning) {</p><p style="padding-left: 62pt;text-indent: 0pt;line-height: 14pt;text-align: left;">pauseTimer();</p><p style="padding-left: 48pt;text-indent: 0pt;text-align: left;">} else {</p><p style="padding-top: 1pt;padding-left: 62pt;text-indent: 0pt;text-align: left;">startTimer();</p><p style="padding-top: 1pt;padding-left: 48pt;text-indent: 0pt;text-align: left;">}</p><p style="padding-top: 1pt;padding-left: 34pt;text-indent: 0pt;text-align: left;">});</p><p style="text-indent: 0pt;text-align: left;"><br/></p><p style="padding-left: 34pt;text-indent: 0pt;line-height: 22pt;text-align: left;">// <span class="s1">重置按鈕點擊事件</span></p><p style="padding-left: 34pt;text-indent: 0pt;line-height: 14pt;text-align: left;">resetBtn.addEventListener(&#39;click&#39;, resetTimer);</p><p style="padding-top: 1pt;text-indent: 0pt;text-align: left;"><br/></p><p style="padding-left: 34pt;text-indent: 0pt;line-height: 92%;text-align: left;">// <span class="s1">更新計時器顯⽰ </span>(<span class="s1">將秒數轉換為 </span>MM:SS) function updateDisplay() {</p><p style="padding-top: 1pt;padding-left: 48pt;text-indent: 0pt;line-height: 109%;text-align: left;">const minutes = Math.floor(timeLeft / 60); const seconds = timeLeft % 60;</p><p style="padding-left: 48pt;text-indent: 0pt;line-height: 19pt;text-align: left;">// <span class="s1">使⽤ </span>padStart <span class="s1">確保秒數總是兩位數 </span>(<span class="s1">例如 </span>05)</p><p style="padding-left: 48pt;text-indent: 0pt;line-height: 14pt;text-align: left;">timerDisplay.textContent = `${minutes.toString().padStart(2, &#39;0&#39;)}:$</p><p style="padding-top: 1pt;padding-left: 5pt;text-indent: 0pt;text-align: left;">{seconds.toString().padStart(2, &#39;0&#39;)}`;</p><p style="text-indent: 0pt;text-align: left;"><br/></p><p style="padding-left: 48pt;text-indent: 0pt;line-height: 20pt;text-align: left;">// <span class="s1">更新網⾴標題，讓使⽤者在其他分⾴也能看到時間</span></p><p style="padding-left: 48pt;text-indent: 0pt;line-height: 20pt;text-align: left;">document.title = `(${timerDisplay.textContent}) <span class="s1">⾃然番茄鐘</span>`;</p><p style="padding-left: 34pt;text-indent: 0pt;line-height: 14pt;text-align: left;">}</p><p style="text-indent: 0pt;text-align: left;"><br/></p><p style="padding-left: 34pt;text-indent: 0pt;line-height: 22pt;text-align: left;">// <span class="s1">開始計時</span></p><p style="padding-left: 48pt;text-indent: -14pt;line-height: 109%;text-align: left;">function startTimer() { isRunning = true;</p><p style="padding-left: 48pt;text-indent: 0pt;line-height: 14pt;text-align: left;">startPauseBtn.textContent = &#39;Pause&#39;;</p><p style="padding-top: 1pt;text-indent: 0pt;text-align: left;"><br/></p><p style="padding-left: 62pt;text-indent: -14pt;line-height: 109%;text-align: left;">timerId = setInterval(() =&gt; { timeLeft--; updateDisplay();</p><p style="text-indent: 0pt;text-align: left;"><br/></p><p style="padding-left: 76pt;text-indent: -14pt;line-height: 109%;text-align: left;">if (timeLeft &lt; 0) { clearInterval(timerId); timeLeft = 0; updateDisplay(); playSound(); switchMode();</p><p style="padding-left: 62pt;text-indent: 0pt;text-align: left;">}</p><p style="padding-top: 1pt;padding-left: 48pt;text-indent: 0pt;text-align: left;">}, 1000);</p><p style="text-indent: 0pt;text-align: left;"><br/></p><p style="padding-left: 34pt;text-indent: 0pt;line-height: 22pt;text-align: left;">// <span class="s1">暫停計時</span></p><p style="padding-left: 48pt;text-indent: -14pt;line-height: 109%;text-align: left;">function pauseTimer() { isRunning = false;</p><p style="padding-left: 48pt;text-indent: 0pt;line-height: 109%;text-align: left;">startPauseBtn.textContent = &#39;Start&#39;; clearInterval(timerId);</p><p style="padding-left: 34pt;text-indent: 0pt;line-height: 14pt;text-align: left;">}</p><p style="text-indent: 0pt;text-align: left;"><br/></p><p style="padding-left: 34pt;text-indent: 0pt;line-height: 22pt;text-align: left;">// <span class="s1">重置計時</span></p><p style="padding-left: 48pt;text-indent: -14pt;line-height: 109%;text-align: left;">function resetTimer() { pauseTimer();</p><p style="padding-left: 48pt;text-indent: 0pt;line-height: 19pt;text-align: left;">// <span class="s1">重置回當前模式的初始時間</span></p><p style="padding-left: 48pt;text-indent: 0pt;line-height: 109%;text-align: left;">timeLeft = (isFocusMode ? FOCUS_TIME : BREAK_TIME) * 60; updateDisplay();</p><p style="padding-left: 34pt;text-indent: 0pt;line-height: 13pt;text-align: left;">}</p><p style="padding-top: 1pt;text-indent: 0pt;text-align: left;"><br/></p><p style="padding-left: 34pt;text-indent: 0pt;line-height: 92%;text-align: left;">// <span class="s1">切換模式 </span>(<span class="s1">專注 </span>&lt;-&gt; <span class="s1">休息</span>) function switchMode() {</p><p style="padding-top: 1pt;padding-left: 48pt;text-indent: 0pt;text-align: left;">isFocusMode = !isFocusMode;</p><p style="padding-top: 2pt;text-indent: 0pt;text-align: left;"><br/></p><p style="padding-left: 48pt;text-indent: 0pt;text-align: left;">if (isFocusMode) {</p><p style="padding-top: 1pt;padding-left: 62pt;text-indent: 0pt;line-height: 109%;text-align: left;">timeLeft = FOCUS_TIME * 60; modeDisplay.textContent = &#39;Focus on Nature&#39;;</p><p style="padding-left: 62pt;text-indent: 0pt;line-height: 19pt;text-align: left;">bgContainer.classList.remove(&#39;break-mode&#39;); // <span class="s1">切換回森林背景</span></p><p style="padding-left: 48pt;text-indent: 0pt;line-height: 14pt;text-align: left;">} else {</p><p style="padding-top: 1pt;padding-left: 62pt;text-indent: 0pt;line-height: 109%;text-align: left;">timeLeft = BREAK_TIME * 60; modeDisplay.textContent = &#39;Take a Breath&#39;;</p><p style="padding-left: 62pt;text-indent: 0pt;line-height: 18pt;text-align: left;">bgContainer.classList.add(&#39;break-mode&#39;); // <span class="s1">切換為海灘背景</span></p><p style="padding-left: 48pt;text-indent: 0pt;text-align: left;">}</p><p style="padding-top: 2pt;text-indent: 0pt;text-align: left;"><br/></p><p style="padding-left: 48pt;text-indent: 0pt;line-height: 14pt;text-align: left;">updateDisplay();</p><p style="padding-left: 48pt;text-indent: 0pt;line-height: 21pt;text-align: left;">// <span class="s1">⾃動開始下⼀階段</span></p><p style="padding-left: 48pt;text-indent: 0pt;line-height: 14pt;text-align: left;">startTimer();</p><p style="padding-top: 1pt;padding-left: 34pt;text-indent: 0pt;text-align: left;">}</p><p style="text-indent: 0pt;text-align: left;"><br/></p><p style="padding-left: 34pt;text-indent: 0pt;line-height: 22pt;text-align: left;">// <span class="s1">播放提⽰⾳</span></p><p style="padding-left: 48pt;text-indent: -14pt;line-height: 109%;text-align: left;">function playSound() { alarmSound.currentTime = 0;</p><p style="padding-left: 48pt;text-indent: 0pt;line-height: 18pt;text-align: left;">// <span class="s1">嘗試播放⾳效 </span>(<span class="s1">瀏覽器可能會阻擋⾃動播放，需要使⽤者先與⾴⾯互</span></p><p class="s1" style="padding-left: 5pt;text-indent: 0pt;line-height: 19pt;text-align: left;">動<span class="p">)</span></p><p style="padding-left: 48pt;text-indent: 0pt;line-height: 20pt;text-align: left;">alarmSound.play().catch(error =&gt; console.log(&quot;<span class="s1">⾳效播放被阻擋，請先</span></p><p style="padding-top: 1pt;padding-left: 34pt;text-indent: 0pt;text-align: left;">}</p><p style="padding-top: 2pt;text-indent: 0pt;text-align: left;"><br/></p><p style="padding-left: 20pt;text-indent: 0pt;text-align: left;">&lt;/script&gt;</p><p style="padding-top: 1pt;padding-left: 5pt;text-indent: 0pt;text-align: left;">&lt;/body&gt;</p><p style="padding-top: 1pt;padding-left: 5pt;text-indent: 0pt;text-align: left;">&lt;/html&gt;</p></body></html>
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>自然番茄鐘</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        /* CSS 樣式設定 */
+        :root {
+            --text-color: #f4f4f9; /* 柔和的米白色 */
+            --overlay-color: rgba(0, 0, 0, 0.4); /* 背景變暗，讓文字更清晰 */
+            --transition-speed: 0.5s;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            height: 100%;
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-color);
+            overflow: hidden; /* 防止捲動 */
+        }
+
+        /* 背景圖片容器 */
+        .background-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            /* 這裡使用 Unsplash 的高品質自然圖片作為背景 */
+            /* 專注模式背景：森林 */
+            background-image: url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2560&q=80');
+            background-size: cover;
+            background-position: center;
+            transition: background-image 1s ease-in-out;
+        }
+        
+        /* 休息模式背景：海灘 (透過 JS 切換 class) */
+        .background-container.break-mode {
+             background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2560&q=80');
+        }
+
+        /* 覆蓋層，確保文字在任何背景上都清晰可見 */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--overlay-color);
+            z-index: -1;
+            transition: background-color var(--transition-speed);
+        }
+
+        /* 主要內容容器，垂直水平置中 */
+        .container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+        }
+
+        /* 目前狀態 (專注/休息) */
+        .mode-display {
+            font-size: 1.5rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            opacity: 0.9;
+        }
+
+        /* 計時器數字 */
+        .timer-display {
+            font-size: 8rem;
+            font-weight: 500;
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+        }
+
+        /* 按鈕容器 */
+        .controls {
+            display: flex;
+            gap: 20px;
+        }
+
+        /* 極簡按鈕樣式 */
+        .btn {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            color: var(--text-color);
+            padding: 12px 30px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            cursor: pointer;
+            border-radius: 30px; /* 圓潤的邊角更自然 */
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.9);
+        }
+        
+        /* 響應式設計：手機版字體縮小 */
+        @media (max-width: 768px) {
+            .timer-display {
+                font-size: 5rem;
+            }
+            .mode-display {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background-container" id="bgContainer"></div>
+    <div class="overlay"></div>
+
+    <div class="container">
+        <div class="mode-display" id="modeDisplay">Focus on Nature</div>
+        <div class="timer-display" id="timerDisplay">25:00</div>
+        
+        <div class="controls">
+            <button class="btn" id="startPauseBtn">Start</button>
+            <button class="btn" id="resetBtn">Reset</button>
+        </div>
+    </div>
+
+    <audio id="alarmSound" src="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3" preload="auto"></audio>
+
+
+    <script>
+        // JavaScript 功能邏輯
+
+        // 設定時間 (單位: 分鐘)
+        const FOCUS_TIME = 25;
+        const BREAK_TIME = 5;
+
+        let timeLeft = FOCUS_TIME * 60; // 剩餘秒數
+        let timerId = null;
+        let isFocusMode = true;
+        let isRunning = false;
+
+        // DOM 元素
+        const timerDisplay = document.getElementById('timerDisplay');
+        const modeDisplay = document.getElementById('modeDisplay');
+        const startPauseBtn = document.getElementById('startPauseBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const alarmSound = document.getElementById('alarmSound');
+        const bgContainer = document.getElementById('bgContainer');
+
+        // 初始化顯示
+        updateDisplay();
+
+        // 開始/暫停按鈕點擊事件
+        startPauseBtn.addEventListener('click', () => {
+            if (isRunning) {
+                pauseTimer();
+            } else {
+                startTimer();
+            }
+        });
+
+        // 重置按鈕點擊事件
+        resetBtn.addEventListener('click', resetTimer);
+
+        // 更新計時器顯示 (將秒數轉換為 MM:SS)
+        function updateDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            // 使用 padStart 確保秒數總是兩位數 (例如 05)
+            timerDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            // 更新網頁標題，讓使用者在其他分頁也能看到時間
+            document.title = `(${timerDisplay.textContent}) 自然番茄鐘`;
+        }
+
+        // 開始計時
+        function startTimer() {
+            isRunning = true;
+            startPauseBtn.textContent = 'Pause';
+            
+            timerId = setInterval(() => {
+                timeLeft--;
+                updateDisplay();
+
+                if (timeLeft < 0) {
+                    clearInterval(timerId);
+                    timeLeft = 0;
+                    updateDisplay();
+                    playSound();
+                    switchMode();
+                }
+            }, 1000);
+        }
+
+        // 暫停計時
+        function pauseTimer() {
+            isRunning = false;
+            startPauseBtn.textContent = 'Start';
+            clearInterval(timerId);
+        }
+
+        // 重置計時
+        function resetTimer() {
+            pauseTimer();
+            // 重置回當前模式的初始時間
+            timeLeft = (isFocusMode ? FOCUS_TIME : BREAK_TIME) * 60;
+            updateDisplay();
+        }
+
+        // 切換模式 (專注 <-> 休息)
+        function switchMode() {
+            isFocusMode = !isFocusMode;
+            
+            if (isFocusMode) {
+                timeLeft = FOCUS_TIME * 60;
+                modeDisplay.textContent = 'Focus on Nature';
+                bgContainer.classList.remove('break-mode'); // 切換回森林背景
+            } else {
+                timeLeft = BREAK_TIME * 60;
+                modeDisplay.textContent = 'Take a Breath';
+                bgContainer.classList.add('break-mode'); // 切換為海灘背景
+            }
+            
+            updateDisplay();
+            // 自動開始下一階段
+            startTimer();
+        }
+
+        // 播放提示音
+        function playSound() {
+            alarmSound.currentTime = 0;
+            // 嘗試播放音效 (瀏覽器可能會阻擋自動播放，需要使用者先與頁面互動)
+            alarmSound.play().catch(error => console.log("音效播放被阻擋，請先與頁面互動"));
+        }
+
+    </script>
+</body>
+</html>
